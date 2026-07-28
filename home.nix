@@ -1,0 +1,20 @@
+{ config, pkgs, ... }:
+
+{
+  home.username = "ghoul";
+  home.homeDirectory = "/home/ghoul";
+
+  home.stateVersion = "26.05";
+
+  programs.home-manager.enable = true;
+
+  programs.fastfetch.enable = true;
+
+  programs.bash = {
+    enable = true;
+
+    initExtra = ''
+      fastfetch
+    '';
+  };
+}
