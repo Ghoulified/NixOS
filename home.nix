@@ -6,6 +6,10 @@
 
   home.stateVersion = "26.05";
 
+  home.packages = with pkgs; [
+    brave
+  ];
+
   programs.home-manager.enable = true;
 
   programs.fastfetch.enable = true;
