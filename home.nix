@@ -15,6 +15,8 @@
 
   programs.noctalia.enable = true;
 
+  programs.alacritty.enable = true;
+
   programs.fastfetch.enable = true;
 
   programs.bash = {
