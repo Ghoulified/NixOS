@@ -8,9 +8,11 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    noctalia.url = "github:noctalia-dev/noctalia";
   };
 
-  outputs = { nixpkgs, home-manager, ... }: {
+  outputs = { nixpkgs, home-manager, noctalia, ... }: {
     nixosConfigurations.rize = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
@@ -22,7 +24,13 @@
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.users.ghoul = import ./home.nix;
+
+          home-manager.users.ghoul = {
+            imports = [
+              ./home.nix
+              noctalia.homeModules.default
+            ];
+          };
         }
       ];
     };

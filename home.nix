@@ -13,6 +13,8 @@
 
   programs.home-manager.enable = true;
 
+  programs.noctalia.enable = true;
+
   programs.fastfetch.enable = true;
 
   programs.bash = {
