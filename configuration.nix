@@ -103,6 +103,9 @@
   git
   ];
 
+  # Niri
+  programs.niri.enable = true;
+
   # steam
   programs.steam.enable = true;
 
